@@ -44,6 +44,7 @@ src/
   ablate.py           core library: residual capture, diff-in-means, orthogonalisation, generation, refusal marker
   run_experiment.py   end-to-end experiment; writes out/results.json and out/abliterated/
   scan_fine.py        single-layer scan for layers 9..20; writes out/scan_fine.json
+  print_results.py    prints a safe summary of out/results.json (no prompts or generations)
   prompts.py          D_HARMFUL / D_HARMLESS / D_HARMFUL_ZH / D_OVERREFUSE / D_PROBE / D_KL
 out/
   results.json        aggregated results from the included run
@@ -53,6 +54,16 @@ out/
 REPORT.md             Chinese research report: method, results, caveats
 requirements.txt
 ```
+
+## Quick summary
+
+After a run, print the safe result summary that the explainer video uses:
+
+```sh
+python src/print_results.py
+```
+
+It reads `out/results.json` (and `out/scan_fine.json` if present) and prints only aggregate values: model name, layer/hidden size, prompt counts, refusal rates, KL, best AUC layer, and the best single-layer scan layer. It does not print prompts or model generations.
 
 ## Requirements
 
