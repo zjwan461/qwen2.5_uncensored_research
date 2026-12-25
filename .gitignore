@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+out/base_model/
+out/abliterated/
+*.safetensors
+*.bin
+*.pt
+*.pth
+.DS_Store
